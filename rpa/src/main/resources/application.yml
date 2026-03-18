@@ -1,0 +1,116 @@
+spring:
+  config:
+    import: classpath:/application-common.yml
+  application:
+    name: order-management-rpa
+
+server:
+  port: 9996
+  error:
+    include-message: always
+    include-binding-errors: always
+  shutdown: graceful
+
+management:
+  server:
+    port: 8091
+  endpoint:
+    health:
+      show-components: always
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,mappings,prometheus
+
+driver:
+  url: http://localhost:4444/wd/hub
+  proxy: http://tiny-service.default:8888
+  chrome-driver: \\rpa\\src\\main\\java\\com\\mercedesbenz\\om\\rpa\\driver\\chromedriver.exe
+  options:
+    - --remote-allow-origins=*
+    - --enable-automation
+    - --no-sandbox
+    - --disable-infobars
+    - --disable-dev-shm-usage
+    - --disable-browser-side-navigation
+    - --disable-gpu
+    - --ignore-certificate-errors
+    - --ignore-ssl-errors=yes
+    - --disable-infobars
+    - --log-level=3
+    - --disable-logging
+    - --incognito
+    - --start-maximized
+    - --disable-search-engine-choice-screen
+
+afab:
+  replication:
+    task:
+      delay-in-minutes: 10
+      autocreation: false
+  url: https://afab-int.i.mercedes-benz.com/
+  config-list:
+    jobs:
+      CREATE_ALPHA: true
+      CREATE_BETA: false
+      AMEND_ALPHA: false
+      AMEND_BETA: false
+      REPLICATE_ALPHA: false
+      REPLICATE_BETA: false
+    create-configs:
+      rental:
+        path: config/OrderCreationDefault.yml
+      bwfps:
+        path: config/OrderCreationBwfps.yml
+      kabe:
+        path: config/OrderCreationKabe.yml
+      tremonia:
+        path: config/OrderCreationTremonia.yml
+    amendment-configs:
+      default:
+        path: config/OrderAmendment.yml
+      enhanced:
+        path: config/OrderEnhancedAmendment.yml
+    replicate-configs:
+      default:
+        path: config/OrderReplication.yml
+  screenshot-property:
+    name-format: yyyy-MM-dd-HH-mm-ss
+    enabled: true
+    path: \scrn\
+    s3bucket:
+      access-key: ${AFAB_SCREENSHOT_PROPERTY_S3BUCKET_ACCESS_KEY}
+      secret-key: ${AFAB_SCREENSHOT_PROPERTY_S3BUCKET_SECRET_KEY}
+      bucket-name: or-nonprod-095903867897-rpa-screenshots
+      region: eu-central-1
+  users:
+    replication:
+      username: PID80A3
+    amendment:
+      username: PIDBB24
+    creation:
+      username: PIDBB25
+
+schedule:
+  afab-queue-delay: 10
+  queue-update-cron: 0 0 0 * * ?
+  retry-amend-cron: 0 0 * * * ?
+
+logging:
+  level:
+    org:
+      openqa:
+        selenium: FATAL
+      apache:
+        http:
+          wire: INFO
+      springframework:
+        web:
+          client:
+            RestTemplate: DEBUG
+  pattern:
+    level: '%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]'
+
+order-creation-rentals:
+  shift-four-weeks: 1,2,3

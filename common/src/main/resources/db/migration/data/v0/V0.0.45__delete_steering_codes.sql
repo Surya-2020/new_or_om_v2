@@ -1,0 +1,1 @@
+delete from order_management.steering_code where code in ('IF0', 'IF3', 'IS3');

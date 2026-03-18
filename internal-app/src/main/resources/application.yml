@@ -1,0 +1,41 @@
+spring:
+  config:
+    import: classpath:/application-common.yml
+  application:
+    name: order-management-internal-app
+
+server:
+  port: 9998
+  error:
+    include-message: always
+    include-binding-errors: always
+  shutdown: graceful
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 50
+
+management:
+  server:
+    port: 8092
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-components: always
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,mappings,prometheus
+
+logging:
+  pattern:
+    level: '%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]'
+    
+order:
+  request:
+    create:
+      api:
+        enabled: true
+    

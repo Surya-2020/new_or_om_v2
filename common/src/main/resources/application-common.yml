@@ -1,0 +1,275 @@
+server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 50
+
+spring:
+  kafka:
+    bootstrap-servers:
+  mvc:
+    format:
+      date-time: iso
+  flyway:
+    enabled: false
+    out-of-order: true
+    schemas: order_management
+    placeholders:
+      profile: nonprod
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/om-int-cesar
+    username: postgres
+    password: 1058
+    hikari:
+      schema: order_management
+  jpa:
+    properties:
+      hibernate:
+        default_schema: order_management
+        show_sql: false
+        format_sql: false
+        use_sql_comments: false
+        highlight_sql: false
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+    mapper:
+      DEFAULT_VIEW_INCLUSION: true
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          jwk-set-uri: http://tex-service/JWKS
+          jws-algorithms: RS512
+  mail:
+    host: 127.0.0.1
+    port: 25
+    properties:
+      smtp:
+        auth: false
+        starttls:
+          enable: false
+          required: false
+
+email:
+  sender: pool-id.bbm-or_touchpoint_user@mercedes-benz.com
+  encoding: utf-8
+  bwfps:
+#    recipient: verkauf_an_bwfuhrparkservice@mercedes-benz.com
+    recipient: zukbaeva@deloitte.de
+  sales:
+    recipients: Vans_DigitalMAD@mercedes-benz.com,online_sales_mbd@mercedes-benz.com,DWT_PMOnlineRetrieval977@corpdir.onmicrosoft.com
+springdoc:
+  api-docs:
+    enabled: true
+
+logging:
+  level:
+    org:
+      apache:
+        http: DEBUG
+      springframework:
+        web:
+          client:
+            RestTemplate: DEBUG
+      httpclient:
+        wire: OFF
+    com:
+      mercedesbenz: DEBUG
+
+ccs:
+  scheme: https
+  base-url: production.ccs.cloudengine.mercedes-benz.com/ccs-gw/api/v1
+  api-key: ${CCS_API_KEY}
+  views: TECH
+  sales-level: RETAIL
+  configurator-views: MULTI_DESC
+  health-url: status
+  master-data-config:
+    url-base-config: markets/{marketId}/dataversion/{dataversion}/models/{models}/configurations/initial
+    url-selectables: markets/{marketId}/dataversion/{dataversion}/models/{models}/configurations/{configs}/selectables
+    url-sales-ref-name: markets/{marketId}/dataversion/{dataversion}/models/{models}
+    url-constraints: markets/{marketId}/models/{modelId}/constraints
+  buildability-config:
+    url: markets/{marketId}/dataversion/{dataversion}/models/{models}/configurations/{configs}
+  buildability-vehicle:
+    url: vehicles/{vehicleId}
+  models-config:
+    url: markets/{targetMarket}/dataversion/{dataversion}/models
+  alternatives:
+    url: markets/{marketId}/dataversion/{dataversion}/models/{models}/configurations/{configs}/alternatives/{option}
+    max-alternatives: 12
+  online-code-config:
+    url: onlinecode
+    url-configuration: onlinecode/{onlinecode}
+
+abh:
+  scheme: https
+  baseUrl: production.gorillas.mercedes-benz.com/ergde/v1
+  releases:
+    url: releases/{gcApprovalNumber}
+  apiKey: ${ABH_API_KEY}
+  health:
+    url: ping
+
+proxy:
+  url: security-proxy.ce.cloud.corpintra.net
+  port: 3128
+  username: 2031-r
+  password: nopwd
+
+async:
+  executor:
+    core-pool-size: 8
+    max-pool-size: 16
+    queue-capacity: 1024
+
+var:
+  scheme: https
+  baseUrl: inv21-mbag-int.app.corpintra.net/inv21/rest/api/v1
+  url: b21/recordtypes
+  var-token:
+    baseUrl: sso-int.mercedes-benz.com/as/token.oauth2
+    client-id: ${VAR_CLIENT_ID}
+    client-secret: ${VAR_CLIENT_SECRET}
+  
+delas:
+    scheme: https
+    baseUrl: inv21-mbag-int.app.corpintra.net/delas/rest
+    url: PDFDocumentSupply/document
+    tech-user: TE14077
+    delas-token:
+            baseUrl: sso-int.mercedes-benz.com/as/token.oauth2
+            client-id: ${DELAS_CLIENT_ID}
+            client-secret: ${DELAS_CLIENT_SECRET}
+
+cusmes:
+    scheme: https
+    baseUrl: int-emea.tokenmaster.daimler.cusmes.net:443/customermessaging/v1
+    url: messages/v2
+    chunk-size: 20
+    retry-limit: 2
+    cusmes-token:
+        baseUrl: ssoalpha.dvb.corpinter.net/v1/token
+        client-id: ${CUSMES_CLIENT_ID}
+        client-secret: ${CUSMES_CLIENT_SECRET}
+        scope: ${CUSMES_SCOPE}
+        base-auth-token: ${CUSMES_BASE_AUTH_TOKEN}
+
+bwfps:
+  rcvprn: 7389383
+  recipntNo: 7389383
+  minDeliveryDays: 120
+  bbkpConfigurationDays: 200
+  logoCodesLF2: B04R, B57R
+  logoCodesLFA: B05R, B58R
+  transportationCodes: B60R
+  returnCosts: B61R
+
+optional-codes:
+  legacyCodeTypes: 5,6,7,9
+
+vandc:
+  orderingMarketList: 507,253,224,293,509
+
+http:
+  port: 9999
+
+om-schedule:
+  md-validation-cron: 0 0 22 * * *
+  md-optional-code-cron: 0 15 22 * * *
+  md-nightly-notification-cron: 0 30 22 * * *
+  commission-number-reset-sequence: 0 0 1 1 * ?
+  sd-sales-kpi-monthly-report-cron: 0 30 10 4 * *
+  health: 0 0 * * * *
+  sod-notification-job: 0 */30 * * * *
+  buildability-bulk-order-job: 5000
+  order-placement-bulk-order-job: 10000
+  van-dc-deletion-cron: 0 0 22 * * *
+  van-dc-cron: 0 0 22 * * *
+  order-confirmation-cron: 0 2 10 * * ?
+  automated-order-confirmation-cron: 0 32 18 * * ?
+
+kafka:
+  consume:
+    van-dc:
+      global-replication-topic: event.vandc.globalorderreplication.confidential
+      topic: reply.vandc.process-order.confidential
+    contingency:
+      deal-data-topic: command.contingency.dealdata.confidential
+    cesar:
+      replication-topic: cesar.or.event.replication.confidential.int-sesp-replicated
+      response-topic: cesar.or.event.preorderresponse.confidential.int-sesp-replicated
+    van-bdi:
+      replication-topic: event.vandc.process-order.confidential.or
+      response-topic: reply.vandc.process-order.confidential.or
+  produce:
+    contingency:
+      topic: reply.contingency.dealdata.confidential
+    van-dc:
+      topic-501: reply.vanbdi.process-order.confidential.501
+      topic-507: reply.vanbdi.process-order.confidential.507
+    som:
+      topic: command.or.process-order.confidential.vandc
+    cesar:
+      topic: command.process-order.confidential.cesar
+
+key:
+  store:
+    location: /configs/nonprod/keystore.p12
+    password: password
+
+trust:
+  store:
+    location: /configs/nonprod/truststore.p12
+    password: password
+
+brand:
+  transfer-properties:
+
+trust-store:
+trust-store-password:
+key-store:
+key-store-password:
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "dev"
+
+brand:
+  transfer-properties:
+    -
+      name: "BWFPS"
+      transfer-path: "RPA"
+    -
+      name: "EURA_MOBIL"
+      transfer-path: "RPA"
+    -
+      name: "GLOBAL"
+      transfer-path: "CESAR"
+    -
+      name: "HYMER"
+      transfer-path: "RPA"
+    -
+      name: "KABE"
+      transfer-path: "VAN_BDI"
+    -
+      name: "KNAUS"
+      transfer-path: "RPA"
+    -
+      name: "MBAM"
+      transfer-path: "RPA"
+    -
+      name: "RADIUS"
+      transfer-path: "CESAR"
+    -
+      name: "SIXT"
+      transfer-path: "RPA"
+    -
+      name: "TREMONIA"
+      transfer-path: "RPA"

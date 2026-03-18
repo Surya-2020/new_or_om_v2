@@ -1,0 +1,1072 @@
+openapi: 3.0.0
+info:
+  version: '1.0'
+  title: rmhAPI_Verso
+  description: ''
+servers:
+  - url: 'https://development.gorillas.mercedes-benz.com'
+    description: Development
+  - url: 'https://testing.gorillas.mercedes-benz.com/'
+    description: Testing
+  - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+    description: Production
+paths:
+  '/api/v1/order/{id}':
+    get:
+      tags:
+        - Order
+      summary: Order find by ID
+      operationId: getOrderById
+      parameters:
+        - name: id
+          in: path
+          description: ID of the order entity
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+    put:
+      tags:
+        - Order
+      summary: Update Order by Id
+      operationId: patchOrderById
+      parameters:
+        - name: id
+          in: path
+          description: ID of the order entity
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/order'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  /api/v1/order:
+    get:
+      tags:
+        - Order
+      summary: Order search
+      operationId: getOrderByExternalReference
+      parameters:
+        - name: externalReferenceNumber
+          in: query
+          description: External Reference of the order (optional)
+          schema:
+            type: string
+        - name: page
+          in: query
+          description: Number of the page you would like to retrieve (default = 1)
+          schema:
+            type: string
+        - name: pageSize
+          in: query
+          description: Requested size of the pages (default = 100)
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: 'Attribute by which to sort the result list (default: orderNumber)'
+          schema:
+            type: string
+        - name: direction
+          in: query
+          description: 'asc (default), des'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalCountOfElements:
+                    type: integer
+                  currentPage:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCountOfPages:
+                    type: integer
+                  content:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/order'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+    post:
+      tags:
+        - Order
+      summary: Order create
+      operationId: post-api-v1-order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/order'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/order'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  '/api/v1/master-data/{portfolioId}':
+    get:
+      tags:
+        - MasterData
+      summary: Master Data find by ID
+      operationId: get-api-v1-masterData
+      parameters:
+        - name: language
+          in: query
+          description: Provide language in two digit iso code here
+          schema:
+            type: string
+        - name: portfolioId
+          in: path
+          description: ID of the master data record
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/masterData'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  /api/v1/bulk-order:
+    post:
+      tags:
+        - Order
+      summary: Bulk Order
+      description: 'Draft, not final'
+      operationId: post-api-v1-bulkOrder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  requestedDeliveryMonth:
+                    type: string
+                  vehicleConfiguration:
+                    type: object
+                    properties:
+                      baumuster:
+                        type: string
+                      nationalSalesType:
+                        type: string
+                      vehicleConfigurationEquipments:
+                        type: object
+                        properties:
+                          code:
+                            type: string
+                          codeType:
+                            type: string
+                        required:
+                          - code
+                          - codeType
+                    required:
+                      - baumuster
+                      - nationalSalesType
+                      - vehicleConfigurationEquipments
+                  vehicleContract:
+                    type: object
+                    properties:
+                      contractParty:
+                        type: object
+                        properties:
+                          contractPartyId:
+                            type: string
+                        required:
+                          - contractPartyId
+                      requestedQuantity:
+                        type: string
+                    required:
+                      - contractParty
+                      - requestedQuantity
+                required:
+                  - requestedDeliveryMonth
+                  - vehicleConfiguration
+                  - vehicleContract
+      responses:
+        '200':
+          description: OK
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  /api/v1/buildability-check:
+    post:
+      tags:
+        - BuildabilityCheck
+      summary: Buildability Check
+      description: 'Draft, not final'
+      operationId: post-api-v1-buildabilityCheck
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/buildabilityCheck'
+      responses:
+        '200':
+          description: OK
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  /api/v1/delivery-plan:
+    get:
+      tags:
+        - DeliveryPlan
+      summary: Delivery Plan
+      description: 'This endpoint is used to fetch the delivery plan(s). The API will by default return all delivery plans that are visible to the authenticated user, unless additional restrictions are provided as query parameters. If no delivery plans could be found, an empty list will be returned'
+      operationId: get-api-v1-delivery-plan
+      parameters:
+        - name: year
+          in: query
+          description: (optional) The year for which the delivery plan is to be retrieved
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/deliveryPlan'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+  /api/v1/delivery-plan-confirmation:
+    post:
+      tags:
+        - DeliveryPlan
+      summary: ''
+      operationId: post-api-v1-delivery-plan-confirmation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                version:
+                  type: string
+      responses:
+        '200':
+          description: OK
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/error'
+      servers:
+        - url: 'https://development.gorillas.mercedes-benz.com'
+          description: Development
+        - url: 'https://testing.gorillas.mercedes-benz.com/'
+          description: Testing
+        - url: 'https://production.mtls.gorillas.mercedes-benz.com/'
+          description: Production
+tags:
+  - name: BuildabilityCheck
+    description: Perform a buildability check for a given vehicle configuration
+  - name: Order
+    description: Manage orders
+  - name: MasterData
+    description: Retrieve a specific master data record
+components:
+  schemas:
+    order:
+      type: object
+      title: order
+      properties:
+        createdDate:
+          type: string
+          description: Timestamp indicating when the order record was created
+          format: date-time
+          readOnly: true
+        createdBy:
+          type: string
+          description: 'User that created the order. When the order is created through the API, value is "anonymous"'
+          readOnly: true
+        lastModifiedBy:
+          type: string
+          description: 'User that last modified the order. If the last modification was done by a system process, value is "anonymous"'
+          readOnly: true
+        lastModifiedDate:
+          type: string
+          description: Timestamp indicating when the order was last modified
+          format: date-time
+          readOnly: true
+        orderNumber:
+          type: string
+          description: Mercedes-Benz internal order number ("Auftragsnummer"). Is generated after the order is being processed in the system
+        portfolioId:
+          type: string
+        language:
+          type: string
+          x-stoplight:
+            id: 5t34ievd0ifjg
+          description: Id of the portfolio item that the order refers to
+        orderingMarket:
+          type: string
+          description: Three digit code indicating which market is ordering the vehicle. Default if not provided is "080" (Germany)
+        consumingMarket:
+          type: string
+          description: Three digit code indicating for which market the vehicle is intended. Default if not provided is "080" (Germany)
+        requestedProductionDateFrom:
+          type: string
+          description: Earliest requested production date
+          format: date
+          readOnly: true
+        requestedProductionDateTo:
+          type: string
+          description: Latest requested production date
+          format: date
+          readOnly: true
+        plantId:
+          type: string
+          description: Id of the factory that is building the vehicle
+          readOnly: true
+        orderIsValid:
+          type: boolean
+          description: 'Indicates if the order is currently valid '
+          readOnly: true
+        validatedOn:
+          type: string
+          description: Date when the order was last validated
+          format: date
+          readOnly: true
+        calculatedProductionDateFrom:
+          type: string
+          description: Earliest calculated production date
+          format: date
+          readOnly: true
+        calculatedProductionDateTo:
+          type: string
+          description: Latest calculated production date
+          format: date
+          readOnly: true
+        orderOriginator:
+          type: object
+          description: Describes where the order was entered (for example API|Portal)
+          properties:
+            code:
+              type: string
+              readOnly: true
+            description:
+              type: string
+              readOnly: true
+          required:
+            - code
+            - description
+        externalReferenceNumber:
+          type: string
+          description: 'external reference provided by the customer. only used to find the object, not for internal processing'
+        orderStatus:
+          type: object
+          description: Indicates the status of the order by code and description
+          properties:
+            code:
+              type: string
+              readOnly: true
+            description:
+              type: string
+              readOnly: true
+          required:
+            - code
+            - description
+        vehicleConfiguration:
+          $ref: '#/components/schemas/vehicleConfiguration'
+        vehicleContracts:
+          $ref: '#/components/schemas/vehicleContracts'
+        deliveryLocation:
+          $ref: '#/components/schemas/deliveryLocation'
+        comment:
+          type: string
+          description: 'Optionally, a comment can be added here that will be displayed to users in the system'
+        baseVehiclePrice:
+          type: number
+          description: "Base price of the vehicle, not discounted. This value is verified against the corresponding master data record\r\n\r\nNote: As with the other price elements, the system expects those values to be provided and verifies them against the current master data in order to make sure that the price expectations for the API consumer are met, and that there are no discrepancies in the master data configuration"
+        additionalOptionsPrice:
+          type: number
+          description: 'Sum of all additional option prices (Optional, will not be verified)'
+        totalVehiclePrice:
+          type: number
+          description: "Total price of the vehicle, undiscounted\r\n\r\nNote: As with the other price elements, the system expects those values to be provided and verifies them against the current master data in order to make sure that the price expectations for the API consumer are met, and that there are no discrepancies in the master data configuration"
+        discountBaseVehicle:
+          type: number
+          description: Discount to be applied to the base vehicle
+        discountEquipment:
+          type: number
+          description: discount applied to the additional equipment
+          readOnly: true
+        requestedDeliveryWeek:
+          type: string
+          description: 'Optional, no use for the moment'
+        plannedDeliveryDate:
+          type: string
+          description: Calendar week when the vehicle is planned to be delivered
+          format: date
+          readOnly: true
+        deltaWeight:
+          type: number
+          description: Allows the API consumer to provide the delta weight of any additional bodywork that is being done in order to properly calculate the weight class
+        changeabilityDate:
+          type: string
+          description: Indicates until which date this order can still be changed
+          readOnly: true
+        cancellationDate:
+          type: string
+          description: Indicates until which date this order can still be cancelled
+          format: date
+          readOnly: true
+        vehicleProductionStartDate:
+          type: string
+          description: Indicates the date when production was started
+          readOnly: true
+        vehicleProductionEndDate:
+          type: string
+          description: Indicates the date when production was finished
+          readOnly: true
+        vehicleDispatchDate:
+          type: string
+          description: Indicates the date when the vehicle was dispatched from the factory
+          readOnly: true
+        bankStatusFinal:
+          type: string
+          readOnly: true
+        calculatedCompletionMonth:
+          type: string
+          readOnly: true
+        invoiceDate:
+          type: string
+          format: date
+          readOnly: true
+        plantName:
+          type: string
+          readOnly: true
+        deliveryDateQuota:
+          type: string
+          readOnly: true
+        registrationCertificateNumber:
+          type: string
+          readOnly: true
+        registrationCertificateDispatchNumber:
+          type: string
+          readOnly: true
+        factoryConfirmedNetPrice:
+          type: number
+          readOnly: true
+        transportationCost:
+          type: number
+          readOnly: true
+        pdi:
+          type: string
+          format: date
+          readOnly: true
+      required:
+        - createdDate
+        - createdBy
+        - lastModifiedBy
+        - lastModifiedDate
+        - portfolioId
+        - externalReferenceNumber
+        - orderStatus
+        - vehicleConfiguration
+        - vehicleContracts
+        - baseVehiclePrice
+        - totalVehiclePrice
+    vehicleConfiguration:
+      type: object
+      title: vehicleConfiguration
+      properties:
+        configurationId:
+          type: integer
+          readOnly: true
+        baumuster:
+          type: string
+          readOnly: true
+        nationalSalesType:
+          type: string
+          readOnly: true
+        isValid:
+          type: boolean
+          readOnly: true
+        validatedOn:
+          type: string
+          format: date-time
+          readOnly: true
+        productGroup:
+          type: string
+          readOnly: true
+        brand:
+          type: string
+          readOnly: true
+        vehicleBody:
+          type: string
+          readOnly: true
+        vehicleClass:
+          type: string
+          readOnly: true
+        modelYear:
+          type: string
+          readOnly: true
+        modelName:
+          type: string
+          readOnly: true
+        baureihe:
+          type: string
+          readOnly: true
+        changeYear:
+          type: string
+          readOnly: true
+        totalBodyMountingWeightType:
+          type: string
+          readOnly: true
+        totalBodyMountingWeight:
+          type: integer
+          readOnly: true
+        vehicleConfigurationEquipments:
+          type: array
+          items:
+            $ref: '#/components/schemas/vehicleConfigurationEquipments'
+        configurationStatus:
+          type: object
+          properties:
+            code:
+              type: string
+              readOnly: true
+            description:
+              type: string
+              readOnly: true
+        VIN:
+          type: string
+          readOnly: true
+        TBBAssemblyFinished:
+          type: string
+          format: date
+          readOnly: true
+        TBBAssemblyStart:
+          type: string
+          format: date
+          readOnly: true
+        TBBAssemblyFinalOk:
+          type: string
+          format: date
+          readOnly: true
+      required:
+        - configurationId
+        - baumuster
+        - nationalSalesType
+        - productGroup
+        - brand
+        - vehicleBody
+        - vehicleClass
+        - modelYear
+        - modelName
+        - baureihe
+    vehicleConfigurationEquipments:
+      type: object
+      title: option
+      properties:
+        createdDate:
+          type: string
+          format: date-time
+          readOnly: true
+        createdBy:
+          type: string
+          readOnly: true
+        lastModifiedBy:
+          type: string
+          readOnly: true
+        lastModifiedDate:
+          type: string
+          format: date-time
+          readOnly: true
+        code:
+          type: string
+        codeType:
+          type: string
+        source:
+          type: string
+          readOnly: true
+        serialType:
+          type: string
+          readOnly: true
+        packageInformation:
+          type: string
+          readOnly: true
+        categoryName:
+          type: string
+          readOnly: true
+        subCategoryStr:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        bodyMountingWeightType:
+          type: string
+          readOnly: true
+        bodyMountingWeight:
+          type: number
+          readOnly: true
+        priceInformation:
+          type: object
+          properties:
+            price:
+              type: number
+              readOnly: true
+            netPrice:
+              type: number
+            currency:
+              type: string
+            taxes:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    readOnly: true
+                  amount:
+                    type: number
+                    readOnly: true
+                  baseAmount:
+                    type: number
+                    readOnly: true
+                  charge:
+                    type: number
+                    readOnly: true
+                  rate:
+                    type: number
+                    readOnly: true
+                  taxCode:
+                    type: string
+                    readOnly: true
+                  taxFlag:
+                    type: string
+                    readOnly: true
+          required:
+            - netPrice
+        rebateable:
+          type: boolean
+          readOnly: true
+        standard:
+          type: boolean
+          readOnly: true
+        equipmentConditions:
+          type: object
+          properties:
+            standardCondition:
+              type: string
+              description: '-Z9C'
+            restrictions:
+              type: array
+              description: F72/FP2==>F84+-(F61/H00/SF1/SF2/SZ7/SZ8/T74)
+              items:
+                type: string
+            priceCondition:
+              type: array
+              description: '265'
+              items:
+                type: string
+        mandatory:
+          type: boolean
+          readOnly: true
+      required:
+        - code
+        - codeType
+        - name
+        - priceInformation
+        - rebateable
+        - standard
+        - mandatory
+    vehicleContracts:
+      type: object
+      title: vehicleContracts
+      description: The object contains the contactual information required for the processing of the order
+      properties:
+        requestedDeliveryDateFrom:
+          type: string
+          description: Earliest requested delivery date
+        requestedDeliveryDateTo:
+          type: string
+          description: Latest requested delivery date
+        contractParty:
+          type: object
+          properties:
+            contractPartyId:
+              type: string
+              description: Mercedes-Benz customer number
+            contractPartyRole:
+              type: string
+              description: 'Not used for now, will be ignored. '
+          required:
+            - contractPartyId
+        contractPrice:
+          type: number
+          description: "Final price of the vehicle. Will be verified when processing the request\r\n\r\n(Base Price + sum of all rebateable options) * (1-discount) + sum of all non-rebateable options"
+        isLeasing:
+          type: boolean
+          description: Indicates if the vehicle is intended to be leased. Default = false
+      required:
+        - requestedDeliveryDateFrom
+        - requestedDeliveryDateTo
+    deliveryLocation:
+      type: object
+      title: deliveryLocation
+      properties:
+        tosKey:
+          type: string
+          description: 'Technical key of the delivery location, typically 5-6 digit alphanumeric code'
+        locationName:
+          type: string
+          description: 'Name of the delivery location, typically the name of the city that the location is located in'
+          readOnly: true
+    error:
+      type: object
+      title: error
+      description: Definition of the error model
+      properties:
+        timestamp:
+          type: integer
+        status:
+          type: string
+        error:
+          type: string
+        message:
+          type: string
+        path:
+          type: string
+      required:
+        - timestamp
+        - status
+        - message
+    masterData:
+      type: object
+      title: masterData
+      properties:
+        version:
+          type: string
+          description: 'UUID defining the version. Each time something is changed in the mater data, a new ID will be generated'
+        customerNumber:
+          type: string
+        validFrom:
+          type: string
+          format: date
+          readOnly: true
+        validTo:
+          type: string
+          format: date
+        vehicleConfiguration:
+          type: object
+          properties:
+            createdDate:
+              type: string
+              format: date-time
+              readOnly: true
+            createdBy:
+              type: string
+              readOnly: true
+            lastModifiedDate:
+              type: string
+              format: date-time
+              readOnly: true
+            lastModifiedBy:
+              type: string
+              readOnly: true
+            baumuster:
+              type: string
+            nationalSalesType:
+              type: string
+            customerModelName:
+              type: string
+            salesReferenceName:
+              type: string
+            vehicleBasePrice:
+              type: number
+            vehicleConfigurationEquipments:
+              type: array
+              items:
+                $ref: '#/components/schemas/vehicleConfigurationEquipments'
+          required:
+            - baumuster
+            - nationalSalesType
+        deliveryLocation:
+          $ref: '#/components/schemas/deliveryLocation'
+        consumingMarket:
+          type: array
+          items:
+            type: object
+            properties:
+              countryName:
+                type: string
+              countryCode:
+                type: string
+        discountBaseVehicle:
+          type: number
+        discountEquipment:
+          type: number
+        portfolioId:
+          type: string
+          readOnly: true
+        portfolioModelName:
+          type: string
+          readOnly: true
+        vehicleNetPrice:
+          type: number
+          readOnly: true
+      required:
+        - version
+        - customerNumber
+        - validFrom
+        - validTo
+        - vehicleConfiguration
+        - portfolioId
+    buildabilityCheck:
+      type: object
+      title: buildabilityCheck
+      properties:
+        portfolioId:
+          type: string
+          description: Id of the portfolio item that the buildability check refers to
+        language:
+          type: string
+        vehicleContracts:
+          type: object
+          properties:
+            contractParty:
+              type: object
+              properties:
+                contractPartyId:
+                  type: string
+              required:
+                - contractPartyId
+            requestedDeliveryDateFrom:
+              type: string
+            requestedDeliveryDateTo:
+              type: string
+            contractPrice:
+              type: number
+          required:
+            - contractParty
+            - requestedDeliveryDateFrom
+            - requestedDeliveryDateTo
+            - contractPrice
+        vehicleConfiguration:
+          type: object
+          properties:
+            baumuster:
+              type: string
+              readOnly: true
+            nationalSalesType:
+              type: string
+              readOnly: true
+            vehicleConfigurationEquipments:
+              type: array
+              items:
+                type: object
+                properties:
+                  code:
+                    type: string
+                  codeType:
+                    type: string
+                  priceInformation:
+                    type: object
+                    properties:
+                      netPrice:
+                        type: number
+                    required:
+                      - netPrice
+                required:
+                  - code
+                  - codeType
+                  - priceInformation
+          required:
+            - baumuster
+            - nationalSalesType
+            - vehicleConfigurationEquipments
+        baseVehiclePrice:
+          type: number
+        totalVehiclePrice:
+          type: number
+      required:
+        - portfolioId
+        - vehicleContracts
+        - vehicleConfiguration
+        - baseVehiclePrice
+        - totalVehiclePrice
+    deliveryPlan:
+      type: object
+      title: deliveryPlan
+      properties:
+        status:
+          type: string
+        year:
+          type: integer
+        frameContract:
+          type: object
+          properties:
+            name:
+              type: string
+            validFrom:
+              type: string
+            validTo:
+              type: string
+        version:
+          type: string
+        volumesByModel:
+          type: array
+          items:
+            type: object
+            properties:
+              baumuster:
+                type: string
+              nationalSalesType:
+                type: string
+              netPrice:
+                type: number
+              holdingPeriod:
+                type: integer
+              colorCode:
+                type: string
+              customerModelName:
+                type: string
+              salesReferenceName:
+                type: string
+              annualPlannedVolume:
+                type: integer
+              yeartodatePdi:
+                type: integer
+              volumesByMonth:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    month:
+                      type: string
+                    volumesPlanned:
+                      type: integer
+                    pdi:
+                      type: integer

@@ -1,0 +1,57 @@
+login_page:
+  elements:
+    - { name: input,
+        elType: INPUT,
+        selector: input,
+        selectorType: ID
+    }
+    - { name: click,
+        elType: CLICK,
+        selector: click,
+        selectorType: ID
+    }
+    - { name: rightClick,
+        elType: RIGHT_CLICK,
+        selector: rightClick,
+        selectorType: ID
+    }
+    - { name: tableInput,
+        elType: TABLE_INPUT,
+        selector: tableInput,
+        selectorType: ID
+    }
+    - { name: doubleClick,
+        elType: DOUBLE_CLICK,
+        selector: doubleClick,
+        selectorType: ID
+    }
+    - { name: scrape,
+        elType: SCRAPE,
+        selector: scrape,
+        selectorType: ID
+    }
+    - { name: tableScrape,
+        elType: TABLE_SCRAPE,
+        selector: tableScrape,
+        selectorType: ID
+    }
+    - { name: loginClick,
+        elType: LOGIN_CLICK,
+        selector: loginClick,
+        selectorType: ID
+    }
+    - { name: commissionNumInput,
+        elType: COMMISSION_NUM_INPUT,
+        selector: commissionNumInput,
+        selectorType: ID
+    }
+    - { name: dateInput,
+        elType: DATE_INPUT,
+        selector: dateInput,
+        selectorType: ID
+    }
+    - { name: clickIfAvailable,
+        elType: CLICK_IF_AVAILABLE,
+        selector: clickIfAvailable,
+        selectorType: ID
+    }

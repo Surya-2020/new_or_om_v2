@@ -1,0 +1,16 @@
+INSERT INTO order_management.order_status (id,
+                                           created_by,
+                                           created_date,
+                                           last_modified_by,
+                                           last_modified_date,
+                                           active,
+                                           code,
+                                           description,
+                                           external_description,
+                                           color,
+                                           state,
+                                           external_color,
+                                           level)
+VALUES (24, 'SYSTEM', current_timestamp, 'SYSTEM', current_timestamp, true, '1000',
+        'NST Matching Failed', 'New order request received', 'RED',
+        'NST_MATCHING_FAILED', 'GREY',15);

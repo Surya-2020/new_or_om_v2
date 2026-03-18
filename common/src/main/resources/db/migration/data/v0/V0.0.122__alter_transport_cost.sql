@@ -1,0 +1,2 @@
+ALTER TABLE order_management.transportation_cost
+add column transportation_cost_formatted varchar(255);

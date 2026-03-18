@@ -1,0 +1,41 @@
+spring:
+  config:
+    import: classpath:/application-common.yml
+  application:
+    name: order-management-dc-app
+
+server:
+  max-http-request-header-size: 1024KB
+  port: 9999
+  error:
+    include-message: always
+    include-binding-errors: always
+  shutdown: graceful
+
+management:
+  server:
+    port: 8090
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-components: always
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,mappings,prometheus
+
+logging:
+  pattern:
+    level: '%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]'
+
+key:
+  store:
+    location: /configs/nonprod/keystore.p12
+    password: password
+
+trust:
+  store:
+    location: /configs/nonprod/truststore.p12
+    password: password

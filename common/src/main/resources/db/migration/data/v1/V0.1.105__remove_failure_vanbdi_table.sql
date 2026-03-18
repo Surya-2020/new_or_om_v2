@@ -1,0 +1,1 @@
+DROP TABLE order_management.failure_vanbdi_data;

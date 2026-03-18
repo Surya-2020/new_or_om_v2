@@ -1,0 +1,328 @@
+login_page:
+  elements:
+    - { name: username,
+        elType: INPUT,
+        selector: userid,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: next-btn,
+        selectorType: ID
+    }
+    - { name: password,
+        elType: INPUT,
+        selector: password,
+        selectorType: ID
+    }
+    - { name: submit,
+        elType: LOGIN_CLICK,
+        selector: loginSubmitButton,
+        selectorType: ID
+    }
+
+open_afab:
+  elements:
+    - {
+      name: openAfab,
+      elType: CLICK,
+      selector: startForm:startPage,
+      selectorType: ID
+    }
+
+display_order:
+  url: '#/order/auftragShow'
+  elements:
+#    - { name: auftragsanzeige,
+#        elType: CLICK,
+#        selector: '//*[contains(text(),"Auftragsanzeige")]',
+#        selectorType: XPATH
+#    }
+    - { name: schlüssel,
+        elType: COMMISSION_NUM_INPUT,
+        value: commissionNumber,
+        selector: key,
+        selectorType: ID
+    }
+    - { name: auftragdialogmodel:btnaktualisieren,
+        elType: CLICK,
+        selector: btnAktualisieren,
+        selectorType: ID
+    }
+
+technik:
+  elements:
+    - { name: tabTechnik,
+        elType: CLICK,
+        selector: tabTechnikBtn,
+        selectorType: ID
+    }
+    - { name: vehicleIdentNr,
+        elType: SCRAPE,
+        value: vehicleIdentNr,
+        selector: cDok,
+        selectorType: ID
+    }
+    - { name: produktionswerkName,
+        elType: SCRAPE,
+        value: produktionswerkName,
+        selector: cMw,
+        selectorType: ID
+    }
+    - { name: produktions-Nr,
+        elType: SCRAPE,
+        value: produktionswerkNummer,
+        selector: cProdNr,
+        selectorType: ID
+    }
+    - { name: deltagewicht,
+        elType: SCRAPE,
+        value: deltagewicht,
+        selector: qDgewAo,
+        selectorType: ID
+    }
+    - { name: Einsatzland,
+        elType: SCRAPE,
+        value: einsatzland,
+        selector: cLand,
+        selectorType: ID
+    }
+    - { name: Nicht gruppiert,
+        elType: CLICK_IF_AVAILABLE,
+        selector: "//input[@value='Nicht gruppiert']",
+        selectorType: XPATH
+    }
+    #    - { name: isSteuercodeVisible,
+    #        elType: CLICK,
+    #        selector: "//*[contains(text(),'Steuercode einblenden')]",
+    #        selectorType: XPATH
+    #    }
+    - { name: tableCodes,
+        elType: TABLE_SCRAPE,
+        value: codes,
+        selector: "//tbody//td[contains(@class,'ng-star-inserted')]",
+        selectorType: XPATH
+    }
+
+termine:
+  elements:
+    - { name: tabTermin2,
+        elType: CLICK,
+        selector: tabTermin2Btn,
+        selectorType: ID
+    }
+    - { name: fertigstellungsterminErr,
+        elType: SCRAPE,
+        value: fertigstellungstterminErr,
+        selector: dFertErr,
+        selectorType: ID
+    }
+    - { name: anderbarkeitsdatum,
+        elType: SCRAPE,
+        value: anderbarkeitsdatum,
+        selector: dAendFix,
+        selectorType: ID
+    }
+    - { name: erstesRechnungsdatum,
+        value: erstesRechnungsdatum,
+        elType: SCRAPE,
+        selector: dBelegErst,
+        selectorType: ID
+    }
+    - { name: produktionsNummer,
+        value: produktionsNummer,
+        elType: SCRAPE,
+        selector: cProdNr,
+        selectorType: ID
+    }
+    - { name: fertigIst,
+        value: fertigIst,
+        elType: SCRAPE,
+        selector: dFertIst,
+        selectorType: ID
+    }
+    - { name: versandAbWerk,
+        value: versandAbWerk,
+        elType: SCRAPE,
+        selector: dVersIsta,
+        selectorType: ID
+    }
+    - { name: gltBatErr,
+        value: gltBatErr,
+        elType: SCRAPE,
+        selector: dBat,
+        selectorType: ID
+    }
+    - { name: Übernahmedatum,
+        value: ubernahmedatum,
+        elType: SCRAPE,
+        selector: dUebern,
+        selectorType: ID
+    }
+
+kaufmannisch:
+  elements:
+    - { name: tabKauf2,
+        elType: CLICK,
+        selector: tabKauf2Btn,
+        selectorType: ID
+    }
+    - { name: datumBankStatusFinal,
+        elType: SCRAPE,
+        value: datumBankStatusFinal,
+        selector: dFinal,
+        selectorType: ID
+    }
+    - { name: auftragswertOhneSteuer,
+        elType: SCRAPE,
+        value: orderValueExcVat,
+        selector: aufw,
+        selectorType: ID
+    }
+
+textePreiseNk:
+  elements:
+    - { name: tabTexte,
+        elType: CLICK,
+        selector: tabTeprneBtn,
+        selectorType: ID
+    }
+    - { name: Transportversicherung,
+        elType: SCRAPE,
+        value: transportversicherung,
+        selector: nkNetto_1,
+        selectorType: ID
+    }
+    - { name: Überführungskosten Werk - ABH,
+        elType: SCRAPE,
+        value: uberfhhrungskostenAbh,
+        selector: nkNetto_0,
+        selectorType: ID
+    }
+
+zulassung:
+  elements:
+    - { name: tabZulass,
+        elType: CLICK,
+        selector: tabZulassBtn,
+        selectorType: ID
+    }
+    - { name: KFZ-Brief-Nr.,
+        elType: SCRAPE,
+        value: kfzBriedNr,
+        selector: "//td[@protectedpropertyname='cBrNr' and @class='value']",
+        selectorType: XPATH
+    }
+    - { name: Datum Briefversand,
+        elType: SCRAPE,
+        value: briefversandDate,
+        selector: "//td[@protectedpropertyname='dKfzBrVers' and @class='value']",
+        selectorType: XPATH
+    }
+
+header:
+  elements:
+    - { name: LT-Quote,
+        elType: SCRAPE,
+        value: ltQuote,
+        selector: ltQuote,
+        selectorType: ID
+    }
+
+schliessen:
+  elements:
+    - { name: closeButton,
+        elType: CLICK,
+        selector: abbrechen,
+        selectorType: ID
+    }
+
+bearbeitungsvolumen:
+  url: "#/sdispSelect"
+  elements:
+#    - { name: bearbeitungsvolumen,
+#        elType: CLICK,
+#        selector: '//a[contains(text(),"Bearbeitungsvolumen")]',
+#        selectorType: XPATH
+#    }
+    - { name: auftragsnum,
+        elType: COMMISSION_NUM_INPUT,
+        value: commissionNumber,
+        selector: "//input[@id='suchAn']",
+        selectorType: XPATH
+    }
+    - { name: akrualisieren,
+        elType: CLICK,
+        selector: btn_selection,
+        selectorType: ID
+    }
+
+open_order:
+  elements:
+    - {
+      name: doubleClickOnOrder,
+      elType: DOUBLE_CLICK,
+      selector: row0,
+      selectorType: ID
+    }
+
+hinweis:
+  elements:
+    - { name: hinweis,
+        value: hinweis,
+        elType: SCRAPE,
+        selector: "//*[@id='row0']/*[13]",
+        selectorType: XPATH
+    }
+
+gu_in_bearbeitungsvolumen:
+  elements:
+    - { name: tabBGU,
+        elType: CLICK,
+        selector: tabButton5,
+        selectorType: ID
+    }
+    - { name: aufbauherstellerName,
+        elType: SCRAPE,
+        value: aufbauherstellerName,
+        selector: abhName_0,
+        selectorType: ID
+    }
+    - { name: aufbauherstellerNummer,
+        elType: SCRAPE,
+        value: aufbauherstellerNummer,
+        selector: abhNr_0,
+        selectorType: ID
+    }
+    - { name: regiekosten,
+        elType: SCRAPE,
+        value: regiekosten,
+        selector: ergRegi_0,
+        selectorType: ID
+    }
+    - { name: preisAufbauten,
+        elType: SCRAPE,
+        value: preisAufbauten,
+        selector: aufbPr_0,
+        selectorType: ID
+    }
+
+endauslieferung_in_bearbeitungsvolumen:
+  elements:
+    - { name: tabEndauslieferung,
+        elType: CLICK,
+        selector: tabButton9,
+        selectorType: ID
+    }
+    - { name: transportOrt,
+        elType: SCRAPE,
+        value: transportOrt,
+        selector: trOrt,
+        selectorType: ID
+    }
+    - { name: ort,
+        elType: SCRAPE,
+        value: ort,
+        selector: incotermOr,
+        selectorType: ID
+    }

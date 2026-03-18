@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Open Sans", sans-serif;
+            font-size: 11pt;
+        }
+    </style>
+</head>
+<body>
+<p>Sehr geehrte Damen und Herren,</p>
+<br/>
+<p th:if="${contractNumber eq 'anbei finden Sie neue CSV-Datensätze:'}">anbei finden Sie neue CSV-Datensätze:</p>
+<p th:unless="${contractNumber eq 'anbei finden Sie neue CSV-Datensätze:'}">
+    anbei finden Sie neue CSV-Datensätze für das <span th:text="${contractNumber}"></span>
+</p>
+<div>
+    <div>Fahrzeugklasse:</div>
+    <ul class="mob-list-style" th:each="portfolioModelName : ${portfolioModelNames}">
+        <li style=" list-style-type: none !important;" th:text="${portfolioModelName}"></li>
+    </ul>
+</div>
+<span th:text="${portfolioModelName}"></span>
+<div th:if="${isNew}">
+    <div>Hintergrund der Anpassung:</div>
+    <ul th:each="portfolioModelName : ${portfolioModelNames}">
+        <li style=" list-style-type: none !important;" th:text="${portfolioModelName}"></li>
+    </ul>
+</div>
+<p>Für einen Austausch oder Fragen stehe ich Ihnen gerne zur Verfügung.</p>
+<br/>
+
+<p>Mit freundlichen Grüßen</p>
+
+<table class=MsoNormalTable border=0 cellpadding=0
+       style='mso-cellspacing:1.5pt;mso-yfti-tbllook:1184;mso-padding-alt:0cm 0cm 0cm 0cm'>
+    <tr style='mso-yfti-irow:0;mso-yfti-firstrow:yes'>
+        <td width=187 style='width:140.35pt;padding:.75pt .75pt .75pt .75pt'>
+            <div>
+                <div>
+                    <p class=MsoNormal><span style='font-size:10.0pt;line-height:106%;'>
+                        Verkauf an <span class=SpellE>BwFuhrparkService</span></span>
+                    </p>
+                </div>
+            </div>
+        </td>
+        <td width=13 style='width:10.0pt;padding:0cm 0cm 0cm 0cm'></td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+            <div>
+                <p class=MsoNormal><b><span style='font-size:10.0pt;line-height:106%;'>&nbsp;</span></b></p>
+                <p class=MsoNormal><b><span style='font-size:10.0pt;line-height:106%;'>Mercedes-Benz Vertrieb Deutschland</span></b><span
+                        style='font-size:10.0pt;line-height:106%;'> </span></p>
+            </div>
+        </td>
+    </tr>
+    <tr style='mso-yfti-irow:1;mso-yfti-lastrow:yes'>
+        <td width=187 style='width:140.35pt;padding:.75pt .75pt .75pt .75pt'>
+            <div>
+                <div>
+                    <p class=MsoNormal><span style='font-size:10.0pt;line-height:106%;'>&nbsp;</span></p>
+                    <p class=MsoNormal><span
+                            style='font-size:10.0pt;line-height:106%;'>Verkauf Behörden/Diplomaten/</span></p>
+                </div>
+                <div>
+                    <p class=MsoNormal><span style='font-size:10.0pt;line-height:106%;'>Direktkunden/Sonderfahrzeuge<o:p></o:p></span>
+                    </p>
+                    <p class=MsoNormal><span style='font-size:6.5pt;mso-bidi-font-size:10.0pt;line-height:106%;'><o:p>&nbsp;</o:p></span>
+                    </p>
+                    <p class=MsoNormal><span style='font-size:10.0pt;line-height:106%;'><o:p>&nbsp;</o:p></span></p>
+                </div>
+                <p class=MsoNormal style='margin-bottom:4.0pt'><span
+                        style='font-size:10.0pt;line-height:106%;'>&nbsp;</span></p>
+            </div>
+        </td>
+        <td width=13 style='width:10.0pt;padding:0cm 0cm 0cm 0cm'></td>
+        <td style='padding:.75pt .75pt .75pt .75pt'>
+            <div>
+                <div>
+                    <p class=MsoNormal style='line-height:normal'><span
+                            style='font-size:10.0pt;'>Mercedes-Benz Group AG</span></p>
+                </div>
+                <div>
+                    <p class=MsoNormal style='line-height:normal'><span
+                            style='font-size:10.0pt;'>HPC 201-V120</span>
+                    </p>
+                </div>
+                <div>
+                    <p class=MsoNormal style='line-height:normal'><span
+                            style='font-size:10.0pt;'>D-10243 Berlin</span></p>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<div style="color: rgb(5, 99, 193); font-size: 10pt;">
+    E-mail: <a href="mailto:verkauf_an_bwfuhrparkservice@mercedes-benz.com">verkauf_an_bwfuhrparkservice<b>@mercedes-benz.com</b></a>
+    <p>Besuchen Sie uns im Internet unter <a href="https://mercedes-benz.de">mercedes-benz.de</a></p>
+</div>
+<br/>
+
+<div style="color: rgb(127,127,127); font-size: 8pt;">
+    <p>Mercedes-Benz AG, Stuttgart, Germany </p>
+    <p>Sitz und Registergericht/Domicile and Court of Registry: Stuttgart, HRB -
+        Nr./Commercial Register No. : 762873</p>
+    <p>Vorsitzender des Aufsichtsrats/Chairman of the Supervisory Board:
+        Bernd Pischetsrieder</p>
+    <p>Vorstand/Board of Management: Ola Källenius, Vorsitzender/Chairman;
+        Jörg Burzer, Renata Jungo Brüngger, Sabine Kohleisen, Markus Schäfer, Britta Seeger, Hubertus Troska, Harald
+        Wilhelm</p>
+</div>
+<br/>
+<div style="color: rgb(0,128,0); display:inline-block;  font-size: 10pt;">
+    <img style="width:15pt;height:15px;"
+         src="cid:footer"> Save a tree. Don't print this e-mail unless it's really necessary. </img>
+</div>
+<br/>
+<p style="font-style: italic; font-size: 10pt;">Please note this is an automatically generated email. Please reach out
+    to
+    your contact person in case of any
+    question.</p>
+</body>
+</html>

@@ -1,0 +1,1 @@
+update order_management.master_data set active = false;

@@ -1,0 +1,542 @@
+login_page:
+  elements:
+    - { name: username,
+        elType: INPUT,
+        selector: userid,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: next-btn,
+        selectorType: ID
+    }
+    - { name: password,
+        elType: INPUT,
+        selector: password,
+        selectorType: ID
+    }
+    - { name: submit,
+        elType: LOGIN_CLICK,
+        selector: loginSubmitButton,
+        selectorType: ID
+    }
+
+open_afab:
+  elements:
+    - { name: openAfab,
+        elType: CLICK,
+        selector: startForm:startPage,
+        selectorType: ID
+    }
+
+new_order:
+  url: "#/order/bneuzug"
+  elements:
+    - { name: auftragsNr,
+        value: commissionNumber,
+        elType: INPUT,
+        selector: "//input[@id='cAnr']",
+        selectorType: XPATH
+    }
+    - { name: next1,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+    - { name: bestelldatum,
+        value: validFrom,
+        elType: INPUT,
+        selector: dBest,
+        selectorType: ID
+    }
+    - { name: kunden,
+        value: customerNumber,
+        elType: INPUT,
+        selector: cKdnr,
+        selectorType: ID
+    }
+    - { name: initInfoScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: next2,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+
+weiter:
+  elements:
+    - { name: next,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+
+kunde:
+  elements:
+    - {
+      name: nameFirma,
+      elType: INPUT,
+      value: companyName,
+      selector: bName1,
+      selectorType: ID
+    }
+    - {
+      name: nameFirma2,
+      elType: INPUT,
+      value: aggressiveDelete,
+      selector: bName2,
+      selectorType: ID
+    }
+    - {
+      name: customerModelName,
+      value: customerModelName,
+      elType: INPUT,
+      selector: bBranche,
+      selectorType: ID
+    }
+    - {
+      name: bStr,
+      elType: INPUT,
+      value: customerStreet,
+      selector: bStr,
+      selectorType: ID
+    }
+    - {
+      name: bPost,
+      elType: INPUT,
+      value: poBox,
+      selector: bPost,
+      selectorType: ID
+    }
+    - {
+      name: bPlz,
+      elType: INPUT,
+      value: customerZipCode,
+      selector: bPlz,
+      selectorType: ID
+    }
+    - { name: bOrt,
+        elType: INPUT,
+        value: customerCity,
+        selector: bOrt,
+        selectorType: ID
+    }
+    - {
+      name: bLandKz,
+      elType: INPUT,
+      value: customerCountry,
+      selector: bLandKz,
+      selectorType: ID
+    }
+    - {
+      name: abhVervendung,
+      elType: INPUT,
+      value: abhUse,
+      selector: abhVerwend,
+      selectorType: ID
+    }
+    - {
+      name: rName1,
+      elType: INPUT,
+      value: companyName,
+      selector: rName1,
+      selectorType: ID
+    }
+    - {
+      name: rName2,
+      elType: INPUT,
+      value: aggressiveDelete,
+      selector: rName2,
+      selectorType: ID
+    }
+    - {
+      name: rStr,
+      elType: INPUT,
+      value: customerStreet,
+      selector: rStr,
+      selectorType: ID
+    }
+    - {
+      name: rPost,
+      elType: INPUT,
+      value: poBox,
+      selector: rPost,
+      selectorType: ID
+    }
+    - {
+      name: rPlz,
+      elType: INPUT,
+      value: customerZipCode,
+      selector: rPlz,
+      selectorType: ID
+    }
+    - { name: rOrt,
+        elType: INPUT,
+        value: customerCity,
+        selector: rOrt,
+        selectorType: ID
+    }
+    - {
+      name: rLandKz,
+      elType: INPUT,
+      value: customerCountry,
+      selector: rLandKz,
+      selectorType: ID
+    }
+    - {
+      name: prufen,
+      elType: CLICK,
+      selector: check,
+      selectorType: ID
+    }
+    - {
+      name: next,
+      elType: CLICK,
+      selector: "//input[@value='Weiter']",
+      selectorType: XPATH
+    }
+
+technik:
+  elements:
+    - {
+      name: alleLoschen,
+      elType: CLICK_IF_AVAILABLE,
+      selector: removeAllCodes,
+      selectorType: ID
+    }
+    - { name: von,
+        value: requestedDeliveryDateFrom,
+        elType: INPUT,
+        selector: dRhdFrom,
+        selectorType: ID
+    }
+    - { name: bis,
+        value: requestedDeliveryDateTo,
+        elType: DATE_INPUT,
+        selector: dRhdTo,
+        selectorType: ID
+    }
+    - { name: ltGw,
+        value: ltGw,
+        elType: INPUT,
+        selector: dLtGw,
+        selectorType: ID
+    }
+    - { name: ltSoll,
+        value: ltSoll,
+        elType: DATE_INPUT,
+        selector: dLtSoll,
+        selectorType: ID
+    }
+    - { name: baumuster,
+        elType: INPUT,
+        value: baumuster,
+        selector: cBaumu,
+        selectorType: ID
+    }
+    - { name: vorziehen,
+        elType: CHECKBOX_CLICK,
+        selector: vorziehen,
+        selectorType: ID
+    }
+    - { name: colour,
+        value: colorCode,
+        elType: INPUT,
+        selector: cLackP1,
+        selectorType: ID
+    }
+    - { name: codes,
+        value: optionCodes,
+        elType: TABLE_INPUT,
+        selector: "//div[@class='btechnik-row--code-row btechnik-row--full-width ng-star-inserted']//input[@class='input ng-untouched ng-pristine ng-valid']",
+        selectorType: XPATH
+    }
+    - { name: customerRequestedCodes,
+        value: customerOptionCodes,
+        elType: TABLE_INPUT,
+        selector: "//div[@class='btechnik-row--code-row ng-star-inserted']//input[@class='input sakwkz ng-untouched ng-pristine ng-valid']",
+        selectorType: XPATH
+    }
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: technikTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+
+endauslieferung:
+  elements:
+    - { name: TOS,
+        value: transportOrt,
+        elType: INPUT,
+        selector: trOrt,
+        selectorType: ID
+    }
+    - { name: liefer-kz,
+        value: lieferKzFb,
+        elType: INPUT,
+        selector: "//input[@id='lkz']",
+        selectorType: XPATH
+    }
+    - { name: kfzBriefSteuerung,
+        value: regCertControl,
+        elType: INPUT,
+        selector: fzBr,
+        selectorType: ID
+    }
+    - { name: briefempfanger,
+        value: recipientRegCert,
+        elType: INPUT,
+        selector: fzBrEmpf,
+        selectorType: ID
+    }
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: endauslieferungTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+
+kaufmannisch:
+  elements:
+    - { name: mengenrabattNr,
+        elType: INPUT,
+        value: volumeDiscountNo,
+        selector: mrabNr,
+        selectorType: ID
+    }
+    - { name: lieferterminangabe,
+        elType: INPUT,
+        value: indicationOfDeliveryDate,
+        selector: lta,
+        selectorType: ID
+    }
+    - { name: finanzierung,
+        elType: INPUT,
+        value: finanzierung,
+        selector: "//input[@id='finArt']",
+        selectorType: XPATH
+    }
+    - { name: aufbauart,
+        elType: INPUT,
+        value: aufbauartOne,
+        selector: "//input[@id='aufbauart']",
+        selectorType: XPATH
+    }
+    - { name: Netto-Gesamtlieferumfang,
+        elType: INPUT,
+        value: netto,
+        selector: bNettoGlu,
+        selectorType: ID
+    }
+    - { name: Lager-Kennzeichen,
+        elType: INPUT,
+        value: stockCode,
+        selector: "//input[@id='lagerKz']",
+        selectorType: XPATH
+    }
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: kaufmannischTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: XPATH
+    }
+
+
+GuUmfangFirst:
+  elements:
+    - { name: GUtab,
+        elType: CLICK,
+        selector: tabButton5,
+        selectorType: ID
+    }
+    - { name: gu-art,
+        elType: INPUT,
+        value: guArt,
+        selector: "//input[@id='guArt_0']",
+        selectorType: XPATH
+    }
+    - { name: preis-aufbauten,
+        elType: INPUT,
+        value: s01RPrice,
+        selector: aufbPr_0,
+        selectorType: ID
+    }
+    - { name: rechnungsText,
+        elType: INPUT,
+        value: endablieferungskontrolle,
+        selector: rechng3_0,
+        selectorType: ID
+    }
+
+GuUmfangSecond:
+  elements:
+    - { name: umfang2,
+        elType: CLICK,
+        selector: "//*[contains(text(), 'Umfang 2')]",
+        selectorType: XPATH
+    }
+    - { name: gu-art,
+        elType: INPUT,
+        value: guArtUmfangSecond,
+        selector: "//input[@id='guArt_1']",
+        selectorType: XPATH
+    }
+    - { name: preis-aufbauten,
+        elType: INPUT,
+        value: s02RPrice,
+        selector: aufbPr_1,
+        selectorType: ID
+    }
+    - { name: fisrtRechnungsText,
+        elType: INPUT,
+        value: rechnungsTextFirst,
+        selector: rechng3_1,
+        selectorType: ID
+    }
+    - { name: secondRechnungsText,
+        elType: INPUT,
+        value: rechnungsTextSecond,
+        selector: rechng4_1,
+        selectorType: ID
+    }
+kaufmannischForAufbauartTwo:
+  elements:
+    - { name: tabKaufmannisch,
+        elType: CLICK,
+        selector: tabButton3,
+        selectorType: ID
+    }
+    - { name: aufbauart,
+        elType: INPUT,
+        value: aufbauartTwo,
+        selector: "//input[@id='aufbauart']",
+        selectorType: XPATH
+    }
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: kaufmannischTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: save,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+endauslieferungForLieferUB:
+  elements:
+    - { name: tabEndauslieferung,
+        elType: CLICK,
+        selector: "//input[@id='tabButton9']",
+        selectorType: XPATH
+    }
+    - { name: liefer-kz,
+        value: lieferKzUb,
+        elType: INPUT,
+        selector: "//input[@id='lkz']",
+        selectorType: XPATH
+    }
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: endauslieferungTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: save,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+
+guSave:
+  elements:
+    - { name: guTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: save,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+
+confirmAndNext:
+  elements:
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: "//input[@value='Weiter']",
+        selectorType: ID
+    }
+
+confirmAndSave:
+  elements:
+    - { name: prufen,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+
+prozess:
+  elements:
+    - { name: tabProzess,
+        elType: CLICK,
+        selector: tabButton11,
+        selectorType: ID
+    }
+    - { name: tabProzess,
+        elType: CLICK,
+        selector: "//input[@id='cAnfoPrz_1']",
+        selectorType: XPATH
+    }
+    - { name: processTabScreenshot,
+        type: action,
+        actionToPerform: SCREENSHOT
+    }
+    - { name: speichern,
+        elType: CLICK,
+        selector: processBtn,
+        selectorType: ID
+    }

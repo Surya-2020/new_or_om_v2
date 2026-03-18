@@ -1,0 +1,2 @@
+ALTER TABLE order_management.order RENAME COLUMN registration_certificate_dispatch_number TO registration_certificate_dispatch_date;
+ALTER TABLE order_management.order ALTER COLUMN registration_certificate_dispatch_date TYPE DATE USING null;

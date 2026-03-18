@@ -1,0 +1,5 @@
+--CREATE INDEX idx_bulk_order_master_id
+--ON order_management.bulk_order_details (bulk_order_master_id);
+--
+--CREATE INDEX idx_bulk_order_master_id_is_active
+--ON order_management.bulk_order_details (bulk_order_master_id, is_active);

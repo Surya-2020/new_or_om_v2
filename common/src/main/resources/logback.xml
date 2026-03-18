@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <springProperty name="service" source="spring.application.name"/>
+    <appender name="json" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.contrib.json.classic.JsonLayout">
+            <jsonFormatter
+                    class="ch.qos.logback.contrib.jackson.JacksonJsonFormatter">
+                <prettyPrint>true</prettyPrint>
+            </jsonFormatter>
+            <timestampFormat>yyyy-MM-dd' 'HH:mm:ss.SSS</timestampFormat>
+        </layout>
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp>
+                    <pattern>yyyy-MM-dd' 'HH:mm:ss.SSS</pattern>
+                </timestamp>
+                <version></version>
+                <pattern>
+                    <pattern>
+                        {
+                        "data": "%message",
+                        "loggerName": "%logger",
+                        "threadName": "%thread",
+                        "level": "%level",
+                        "app": "",
+                        "service": "${service}",
+                        "traceId": "%X{traceId:-}",
+                        "spanId": "%X{spanId:-}",
+                        "internalId": "%mdc{internalId}",
+                        "externalId": "%mdc{externalId}",
+                        "brandId": "%mdc{brandId}",
+                        "process": "%mdc{process}",
+                        "subProcess": "%mdc{subProcess}",
+                        "type": "%mdc{type}",
+                        "phase": "%mdc{phase}",
+                        "masterDataId": "%mdc{masterDataId}",
+                        "portfolioId": "%mdc{portfolioId}",
+                        "externalReferenceNumber": "%mdc{externalReferenceNumber}",
+                        "commissionNumber": "%mdc{commissionNumber}",
+                        "customerNumber": "%mdc{customerNumber}"
+                        }
+                    </pattern>
+                </pattern>
+            </providers>
+        </encoder>
+    </appender>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%-5relative %-5level %logger{35} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="json" />
+    </root>
+    <!--root level="INFO">
+        <appender-ref ref="STDOUT" />
+    </root-->
+</configuration>

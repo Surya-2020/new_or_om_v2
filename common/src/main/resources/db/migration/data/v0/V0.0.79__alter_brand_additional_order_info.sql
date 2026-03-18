@@ -1,0 +1,2 @@
+alter table order_management.brand_additional_order_info
+add column order_matching json;

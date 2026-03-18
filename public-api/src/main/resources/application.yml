@@ -1,0 +1,39 @@
+spring:
+  config:
+    import: classpath:/application-common.yml
+  application:
+    name: order-management-public-api
+
+server:
+  port: 9997
+  error:
+    include-message: always
+    include-binding-errors: always
+  shutdown: graceful
+
+management:
+  server:
+    port: 8093
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-components: always
+      show-details: always
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,mappings,prometheus
+
+introspect:
+  scheme: https
+  base-url: sso-int.mercedes-benz.com/as/introspect.oauth2
+  token-type-hint: access_token
+  cache-control: no-cache
+  username: 0c9800a2-54bb-4896-8e5e-5fccdd2f0686
+  password: cAviwOWwlfziSBhXkbeBqGHdiWnjgecsimofMwjYwhtadPnPKhhnUCUKPrpBtfUG
+
+# springdoc:
+#   swagger-ui:
+#     path: /dev/swagger-ui.html
+#     config-url: /dev/v3/api-docs

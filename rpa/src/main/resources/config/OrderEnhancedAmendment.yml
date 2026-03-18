@@ -1,0 +1,373 @@
+login_page:
+  elements:
+    - { name: username,
+        elType: INPUT,
+        selector: userid,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: next-btn,
+        selectorType: ID
+    }
+    - { name: password,
+        elType: INPUT,
+        selector: password,
+        selectorType: ID
+    }
+    - { name: submit,
+        elType: LOGIN_CLICK,
+        selector: loginSubmitButton,
+        selectorType: ID
+    }
+
+open_afab:
+  elements:
+    - {
+      name: openAfab,
+      elType: CLICK,
+      selector: startForm:startPage,
+      selectorType: ID
+    }
+
+vvs:
+  url: '#/bvvs/bvvsSelect'
+  elements:
+#    - { name: vvs,
+#        elType: CLICK,
+#        selector: BVVS,
+#        selectorType: ID
+#    }
+#    - { name: vvs-selection,
+#        elType: CLICK,
+#        selector: BVVSSEL,
+#        selectorType: ID
+#    }
+    - { name: auftragsnummer,
+        elType: COMMISSION_NUM_INPUT,
+        value: stockVehicleNumber,
+        selector: suchAn,
+        selectorType: ID
+    }
+    - {
+      name: aktualisieren,
+      elType: CLICK,
+      selector: "//button[@type='submit']",
+      selectorType: XPATH
+    }
+    - {
+      name: vvsTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+
+open_order:
+  elements:
+    - {
+      name: doubleClickOnOrder,
+      elType: DOUBLE_CLICK,
+      selector: row0,
+      selectorType: ID
+    }
+
+reservieren_buchen:
+  elements:
+    - { name: reservieren-buchen,
+        elType: CLICK,
+        selector: tabRb,
+        selectorType: ID
+    }
+    - { name: auftrags-Nr,
+        elType: INPUT,
+        value: commissionNumber,
+        selector: buchCAn,
+        selectorType: ID
+    }
+    - { name: festbuchen-und-verzweigen-zum-Auftragstausch,
+        elType: CLICK,
+        selector: aktResBuch5,
+        selectorType: ID
+    }
+    - {
+      name: reservieren_buchenTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - { name: ok,
+        elType: CLICK,
+        selector: okButton,
+        selectorType: ID
+    }
+
+abbrechen:
+  elements:
+    - { name: abbrechen,
+        elType: CLICK_IF_AVAILABLE,
+        selector: "//input[@id='abbrechen']",
+        selectorType: XPATH
+    }
+    - { name: abbrechen,
+        elType: CLICK_IF_AVAILABLE,
+        selector: "//input[@id='abbrechen']",
+        selectorType: XPATH
+    }
+
+bearbeitungsvolumen:
+  url: "#/appl/btauan?comingFrom=SDISP&rAnr=&aAnr=&variant=1"
+  elements:
+#    - {
+#      name: bearbeitungsvolumen,
+#      elType: CLICK,
+#      selector: '//a[contains(text(),"Bearbeitungsvolumen")]',
+#      selectorType: XPATH
+#    }
+#    - { name: rightClick,
+#        elType: RIGHT_CLICK,
+#        selector: ghostGrid,
+#        selectorType: ID
+#    }
+#    - { name: A-Tausch mit Neuzugang,
+#        elType: CLICK,
+#        selector: ctxMenuSdispSelTableNone16,
+#        selectorType: ID
+#    }
+    - { name: auftragsNr,
+        value: commissionNumber,
+        elType: INPUT,
+        selector: "//input[@id='rAnr']",
+        selectorType: XPATH
+    }
+    - {
+      name: bearbeitungsvolumenTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - { name: weiter,
+        elType: CLICK,
+        selector: btnNext,
+        selectorType: ID
+    }
+
+auftragstausch:
+  elements:
+    - { name: Abgebender Auftrag,
+        elType: INPUT,
+        value: stockVehicleNumber,
+        selector: "//input[@id='aAnr']",
+        selectorType: XPATH
+    }
+    - { name: aktualisieren,
+        elType: CLICK,
+        selector: aktualisieren,
+        selectorType: ID
+    }
+    - { name: Annullierungsgrund,
+        elType: INPUT,
+        value: annullierungsgrund,
+        selector: annullKz,
+        selectorType: ID
+    }
+    - { name: Kunden-Nr.,
+        elType: INPUT,
+        value: customerNumber,
+        selector: rKdnr,
+        selectorType: ID
+    }
+    - { name: Bestelldatum,
+        elType: INPUT,
+        value: orderCreationDate,
+        selector: rDBest,
+        selectorType: ID
+    }
+    - { name: Liefertermin gewünscht,
+        elType: INPUT,
+        value: requestedDeliveryDateFrom,
+        selector: rDLtGw,
+        selectorType: ID
+    }
+    - { name: Technik des abgebenden Auftrags übernehmen,
+        elType: CLICK,
+        selector: kzRTueb2,
+        selectorType: ID
+    }
+    - {
+      name: auftragstauschTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - { name: weiter,
+        elType: CLICK,
+        selector: btnNext,
+        selectorType: ID
+    }
+
+confirm_and_next:
+  elements:
+    - { name: confirm,
+        elType: CLICK,
+        selector: check,
+        selectorType: ID
+    }
+    - { name: next,
+        elType: CLICK,
+        selector: btnNext,
+        selectorType: ID
+    }
+
+kunde:
+  elements:
+    - {
+      name: customerLegalName,
+      value: customerLegalName,
+      elType: INPUT,
+      selector: bName2,
+      selectorType: ID
+    }
+    - {
+      name: externalOrderId,
+      value: externalOrderId,
+      elType: INPUT,
+      selector: bBranche,
+      selectorType: ID
+    }
+    - {
+      name: ABH-Verwendung,
+      value: fremdverwendung,
+      elType: INPUT,
+      selector: abhVerwend,
+      selectorType: ID
+    }
+    - {
+      name: kundeTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - {
+      name: weiter,
+      elType: CLICK,
+      selector: "//input[@name='speichern_right']",
+      selectorType: XPATH
+    }
+
+technik:
+  elements:
+    - { name: alleLoschen,
+        elType: CLICK,
+        selector: removeAllCodes,
+        selectorType: ID
+    }
+    - { name: baumuster,
+        value: baumuster,
+        elType: INPUT,
+        selector: cBaumu,
+        selectorType: ID
+    }
+    - { name: einsatzland,
+        value: targetCountry,
+        elType: INPUT,
+        selector: cLand,
+        selectorType: ID
+    }
+    - { name: deltaWeight,
+        value: deltaWeight,
+        elType: INPUT,
+        selector: qDgewAo,
+        selectorType: ID
+    }
+    - { name: color,
+        value: colorCode,
+        elType: INPUT,
+        selector: cLackP1,
+        selectorType: ID
+    }
+    - { name: codes,
+        value: optionCodes,
+        elType: TABLE_INPUT,
+        selector: "//div[@class='btechnik-row--code-row btechnik-row--full-width ng-star-inserted']//input[@class='input ng-untouched ng-pristine ng-valid']",
+        selectorType: XPATH
+    }
+    - { name: customerRequestedCodes,
+        value: customerOptionCodes,
+        elType: TABLE_INPUT,
+        selector: "//div[@class='btechnik-row--code-row ng-star-inserted']//input[@class='input sakwkz ng-untouched ng-pristine ng-valid']",
+        selectorType: XPATH
+    }
+    - { name: speichern,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+    - {
+      name: technikTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - { name: weiter,
+        elType: CLICK,
+        selector: "//input[@name='speichern_right']",
+        selectorType: XPATH
+    }
+
+endauslieferung:
+  elements:
+    - { name: transportOrt,
+        elType: INPUT,
+        value: tosKey,
+        selector: trOrt,
+        selectorType: ID
+    }
+    - { name: incoterm,
+        elType: INPUT,
+        value: incoterm,
+        selector: "//input[@id='incotermKz']",
+        selectorType: XPATH
+    }
+    - { name: ort,
+        elType: INPUT,
+        value: ort,
+        selector: incotermOr,
+        selectorType: ID
+    }
+    - { name: speichern,
+        elType: CLICK,
+        selector: speichern,
+        selectorType: ID
+    }
+    - {
+      name: endauslieferungTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - { name: weiter,
+        elType: CLICK,
+        selector: "//input[@name='speichern_right']",
+        selectorType: XPATH
+    }
+
+kaufmannisch:
+  elements:
+    - { name: weiter,
+        elType: CLICK,
+        selector: "//input[@name='speichern_right']",
+        selectorType: XPATH
+    }
+
+process:
+  elements:
+    - {
+      name: Auftragsbestätigung Anfordern,
+      elType: CLICK,
+      selector: cAnfoBel_2,
+      selectorType: ID
+    }
+    - {
+      name: processTabScreenshot,
+      type: action,
+      actionToPerform: SCREENSHOT
+    }
+    - {
+      name: processAnfordern,
+      elType: CLICK,
+      selector: processBtn,
+      selectorType: ID
+    }

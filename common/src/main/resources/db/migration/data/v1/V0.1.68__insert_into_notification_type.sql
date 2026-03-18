@@ -1,0 +1,15 @@
+insert into order_management.notification_type (id, name, section, created_by, created_date, last_modified_by, last_modified_date)
+values (1, 'Test Not Successful', 'MDD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (2, 'Test Not Executed', 'MDD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (3, 'Retrieve Options Active', 'MDD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (4, 'Validity Ends In 30 Days', 'MDD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (5, 'Becomes Available', 'MDD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (6, 'Order Placed', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (7, 'Invalid Order', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (8, 'Vehicle Not Buildable', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (9, 'Order Transmission Failed', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (10, 'Config Changed', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (11, 'Delivery Date Changed', 'SOD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (12, 'Delivery Plan Approved', 'DPD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (13, 'Change Request Sent', 'DPD', 'SYSTEM', now(), 'SYSTEM', now()),
+       (14, 'Delivery Plan Sent', 'DPD', 'SYSTEM', now(), 'SYSTEM', now());
